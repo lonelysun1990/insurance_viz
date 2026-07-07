@@ -1,0 +1,497 @@
+{
+  "2024": {
+    "responseHeader": {
+      "transactionNotification": {
+        "status": "SUCCESS",
+        "statusCode": "0",
+        "responseDateTime": "2026-07-07 10:47:21:896",
+        "transactionId": "sdm6uzpr",
+        "remarks": {
+          "messages": []
+        }
+      }
+    },
+    "responseBody": {
+      "planMember": {
+        "subscriberIdentifier": "909680228",
+        "groupNumber": "W0001225",
+        "memberIdentifierSuffixNumber": "00",
+        "benefitAccumulations": {
+          "benefitAccumulation": [
+            {
+              "productIdentifier": "M0035242",
+              "individualDisplay": "true",
+              "familyDisplay": "true",
+              "preferredSavingsIndicator": "N",
+              "accumulatorAsOfDate": "20241231",
+              "totalDeductibleIndividualAmount": "250.0",
+              "totalDeductibleFamilyAmount": "500.0",
+              "totalOopIndividualAmount": "10250.0",
+              "totalOopFamilyAmount": "20500.0",
+              "medicalStructureType": null,
+              "oopmStructureType": null,
+              "firstDollarStructureType": null,
+              "medicalCostShareType": null,
+              "oopmCostShareType": null,
+              "firstDollarCostShareType": null,
+              "benefitLimits": {
+                "benefitLimit": [
+                  {
+                    "benefitType": "MEDICAL",
+                    "networkCode": "Combined",
+                    "networkSortOrder": "0",
+                    "networkName": "Preferred & Non Preferred Provider",
+                    "individualProviderLimit": "",
+                    "individualProviderUsage": "",
+                    "startDate": "20240101",
+                    "endDate": "20241231",
+                    "familyProviderLimit": "",
+                    "familyProviderUsage": "",
+                    "individualLimit": "250.0",
+                    "familyLimit": "",
+                    "individualUsage": "250.0",
+                    "familyUsage": "",
+                    "familyTotalLimit": "",
+                    "individualTotalLimit": "",
+                    "familyTotalUsage": "",
+                    "individualTotalUsage": ""
+                  },
+                  {
+                    "benefitType": "MEDICAL",
+                    "networkCode": "Combined",
+                    "networkSortOrder": "0",
+                    "networkName": "Preferred & Non Preferred Provider",
+                    "individualProviderLimit": "",
+                    "individualProviderUsage": "",
+                    "startDate": "20240101",
+                    "endDate": "20241231",
+                    "familyProviderLimit": "",
+                    "familyProviderUsage": "",
+                    "individualLimit": "",
+                    "familyLimit": "500.0",
+                    "individualUsage": "",
+                    "familyUsage": "250.0",
+                    "familyTotalLimit": "",
+                    "individualTotalLimit": "",
+                    "familyTotalUsage": "",
+                    "individualTotalUsage": ""
+                  },
+                  {
+                    "benefitType": "OOP",
+                    "networkCode": "PAR",
+                    "networkSortOrder": "1",
+                    "networkName": "Participating Providers",
+                    "individualProviderLimit": "2250.0",
+                    "individualProviderUsage": "389.69",
+                    "startDate": "20240101",
+                    "endDate": "20241231",
+                    "familyProviderLimit": "",
+                    "familyProviderUsage": "",
+                    "individualLimit": "",
+                    "familyLimit": "",
+                    "individualUsage": "",
+                    "familyUsage": "",
+                    "familyTotalLimit": "",
+                    "individualTotalLimit": "",
+                    "familyTotalUsage": "",
+                    "individualTotalUsage": ""
+                  },
+                  {
+                    "benefitType": "OOP",
+                    "networkCode": "PAR",
+                    "networkSortOrder": "1",
+                    "networkName": "Participating Providers",
+                    "individualProviderLimit": "",
+                    "individualProviderUsage": "",
+                    "startDate": "20240101",
+                    "endDate": "20241231",
+                    "familyProviderLimit": "4500.0",
+                    "familyProviderUsage": "389.69",
+                    "individualLimit": "",
+                    "familyLimit": "",
+                    "individualUsage": "",
+                    "familyUsage": "",
+                    "familyTotalLimit": "",
+                    "individualTotalLimit": "",
+                    "familyTotalUsage": "",
+                    "individualTotalUsage": ""
+                  },
+                  {
+                    "benefitType": "OOP",
+                    "networkCode": "Combined",
+                    "networkSortOrder": "0",
+                    "networkName": "Preferred & Non Preferred Provider",
+                    "individualProviderLimit": "",
+                    "individualProviderUsage": "",
+                    "startDate": "20240101",
+                    "endDate": "20241231",
+                    "familyProviderLimit": "",
+                    "familyProviderUsage": "",
+                    "individualLimit": "10250.0",
+                    "familyLimit": "",
+                    "individualUsage": "389.69",
+                    "familyUsage": "",
+                    "familyTotalLimit": "",
+                    "individualTotalLimit": "",
+                    "familyTotalUsage": "",
+                    "individualTotalUsage": ""
+                  },
+                  {
+                    "benefitType": "OOP",
+                    "networkCode": "Combined",
+                    "networkSortOrder": "0",
+                    "networkName": "Preferred & Non Preferred Provider",
+                    "individualProviderLimit": "",
+                    "individualProviderUsage": "",
+                    "startDate": "20240101",
+                    "endDate": "20241231",
+                    "familyProviderLimit": "",
+                    "familyProviderUsage": "",
+                    "individualLimit": "",
+                    "familyLimit": "20500.0",
+                    "individualUsage": "",
+                    "familyUsage": "389.69",
+                    "familyTotalLimit": "",
+                    "individualTotalLimit": "",
+                    "familyTotalUsage": "",
+                    "individualTotalUsage": ""
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "2025": {
+    "responseHeader": {
+      "transactionNotification": {
+        "status": "SUCCESS",
+        "statusCode": "0",
+        "responseDateTime": "2026-07-07 10:47:23:142",
+        "transactionId": "sdm6uzpr",
+        "remarks": {
+          "messages": []
+        }
+      }
+    },
+    "responseBody": {
+      "planMember": {
+        "subscriberIdentifier": "909680228",
+        "groupNumber": "W0001225",
+        "memberIdentifierSuffixNumber": "00",
+        "benefitAccumulations": {
+          "benefitAccumulation": [
+            {
+              "productIdentifier": "M0039253",
+              "individualDisplay": "true",
+              "familyDisplay": "true",
+              "preferredSavingsIndicator": "N",
+              "accumulatorAsOfDate": "20251231",
+              "totalDeductibleIndividualAmount": "250.0",
+              "totalDeductibleFamilyAmount": "500.0",
+              "totalOopIndividualAmount": "10250.0",
+              "totalOopFamilyAmount": "20500.0",
+              "medicalStructureType": null,
+              "oopmStructureType": null,
+              "firstDollarStructureType": null,
+              "medicalCostShareType": null,
+              "oopmCostShareType": null,
+              "firstDollarCostShareType": null,
+              "benefitLimits": {
+                "benefitLimit": [
+                  {
+                    "benefitType": "MEDICAL",
+                    "networkCode": "Combined",
+                    "networkSortOrder": "0",
+                    "networkName": "Preferred & Non Preferred Provider",
+                    "individualProviderLimit": "",
+                    "individualProviderUsage": "",
+                    "startDate": "20250101",
+                    "endDate": "20251231",
+                    "familyProviderLimit": "",
+                    "familyProviderUsage": "",
+                    "individualLimit": "250.0",
+                    "familyLimit": "",
+                    "individualUsage": "250.0",
+                    "familyUsage": "",
+                    "familyTotalLimit": "",
+                    "individualTotalLimit": "",
+                    "familyTotalUsage": "",
+                    "individualTotalUsage": ""
+                  },
+                  {
+                    "benefitType": "MEDICAL",
+                    "networkCode": "Combined",
+                    "networkSortOrder": "0",
+                    "networkName": "Preferred & Non Preferred Provider",
+                    "individualProviderLimit": "",
+                    "individualProviderUsage": "",
+                    "startDate": "20250101",
+                    "endDate": "20251231",
+                    "familyProviderLimit": "",
+                    "familyProviderUsage": "",
+                    "individualLimit": "",
+                    "familyLimit": "500.0",
+                    "individualUsage": "",
+                    "familyUsage": "250.0",
+                    "familyTotalLimit": "",
+                    "individualTotalLimit": "",
+                    "familyTotalUsage": "",
+                    "individualTotalUsage": ""
+                  },
+                  {
+                    "benefitType": "OOP",
+                    "networkCode": "PAR",
+                    "networkSortOrder": "1",
+                    "networkName": "Participating Providers",
+                    "individualProviderLimit": "2250.0",
+                    "individualProviderUsage": "429.59",
+                    "startDate": "20250101",
+                    "endDate": "20251231",
+                    "familyProviderLimit": "",
+                    "familyProviderUsage": "",
+                    "individualLimit": "",
+                    "familyLimit": "",
+                    "individualUsage": "",
+                    "familyUsage": "",
+                    "familyTotalLimit": "",
+                    "individualTotalLimit": "",
+                    "familyTotalUsage": "",
+                    "individualTotalUsage": ""
+                  },
+                  {
+                    "benefitType": "OOP",
+                    "networkCode": "PAR",
+                    "networkSortOrder": "1",
+                    "networkName": "Participating Providers",
+                    "individualProviderLimit": "",
+                    "individualProviderUsage": "",
+                    "startDate": "20250101",
+                    "endDate": "20251231",
+                    "familyProviderLimit": "4500.0",
+                    "familyProviderUsage": "429.59",
+                    "individualLimit": "",
+                    "familyLimit": "",
+                    "individualUsage": "",
+                    "familyUsage": "",
+                    "familyTotalLimit": "",
+                    "individualTotalLimit": "",
+                    "familyTotalUsage": "",
+                    "individualTotalUsage": ""
+                  },
+                  {
+                    "benefitType": "OOP",
+                    "networkCode": "Combined",
+                    "networkSortOrder": "0",
+                    "networkName": "Preferred & Non Preferred Provider",
+                    "individualProviderLimit": "",
+                    "individualProviderUsage": "",
+                    "startDate": "20250101",
+                    "endDate": "20251231",
+                    "familyProviderLimit": "",
+                    "familyProviderUsage": "",
+                    "individualLimit": "10250.0",
+                    "familyLimit": "",
+                    "individualUsage": "429.59",
+                    "familyUsage": "",
+                    "familyTotalLimit": "",
+                    "individualTotalLimit": "",
+                    "familyTotalUsage": "",
+                    "individualTotalUsage": ""
+                  },
+                  {
+                    "benefitType": "OOP",
+                    "networkCode": "Combined",
+                    "networkSortOrder": "0",
+                    "networkName": "Preferred & Non Preferred Provider",
+                    "individualProviderLimit": "",
+                    "individualProviderUsage": "",
+                    "startDate": "20250101",
+                    "endDate": "20251231",
+                    "familyProviderLimit": "",
+                    "familyProviderUsage": "",
+                    "individualLimit": "",
+                    "familyLimit": "20500.0",
+                    "individualUsage": "",
+                    "familyUsage": "429.59",
+                    "familyTotalLimit": "",
+                    "individualTotalLimit": "",
+                    "familyTotalUsage": "",
+                    "individualTotalUsage": ""
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "2026": {
+    "responseHeader": {
+      "transactionNotification": {
+        "status": "SUCCESS",
+        "statusCode": "0",
+        "responseDateTime": "2026-07-07 10:47:24:724",
+        "transactionId": "sdm6uzpr",
+        "remarks": {
+          "messages": []
+        }
+      }
+    },
+    "responseBody": {
+      "planMember": {
+        "subscriberIdentifier": "909680228",
+        "groupNumber": "W0001225",
+        "memberIdentifierSuffixNumber": "00",
+        "benefitAccumulations": {
+          "benefitAccumulation": [
+            {
+              "productIdentifier": "M0044008",
+              "individualDisplay": "true",
+              "familyDisplay": "true",
+              "preferredSavingsIndicator": null,
+              "accumulatorAsOfDate": "20260707",
+              "totalDeductibleIndividualAmount": "250.0",
+              "totalDeductibleFamilyAmount": "500.0",
+              "totalOopIndividualAmount": "10250.0",
+              "totalOopFamilyAmount": "20500.0",
+              "medicalStructureType": "Combined",
+              "oopmStructureType": "Split In to Out",
+              "firstDollarStructureType": null,
+              "medicalCostShareType": "Annual Medical Deductible",
+              "oopmCostShareType": "Annual Out of Pocket Maximum",
+              "firstDollarCostShareType": null,
+              "benefitLimits": {
+                "benefitLimit": [
+                  {
+                    "benefitType": "MEDICAL",
+                    "networkCode": "Combined",
+                    "networkSortOrder": "0",
+                    "networkName": "Preferred & Non Preferred Provider",
+                    "individualProviderLimit": "",
+                    "individualProviderUsage": "",
+                    "startDate": "20260101",
+                    "endDate": "20260707",
+                    "familyProviderLimit": "",
+                    "familyProviderUsage": "",
+                    "individualLimit": "250.0",
+                    "familyLimit": "",
+                    "individualUsage": "250.0",
+                    "familyUsage": "",
+                    "familyTotalLimit": "",
+                    "individualTotalLimit": "",
+                    "familyTotalUsage": "",
+                    "individualTotalUsage": ""
+                  },
+                  {
+                    "benefitType": "MEDICAL",
+                    "networkCode": "Combined",
+                    "networkSortOrder": "0",
+                    "networkName": "Preferred & Non Preferred Provider",
+                    "individualProviderLimit": "",
+                    "individualProviderUsage": "",
+                    "startDate": "20260101",
+                    "endDate": "20260707",
+                    "familyProviderLimit": "",
+                    "familyProviderUsage": "",
+                    "individualLimit": "",
+                    "familyLimit": "500.0",
+                    "individualUsage": "",
+                    "familyUsage": "250.0",
+                    "familyTotalLimit": "",
+                    "individualTotalLimit": "",
+                    "familyTotalUsage": "",
+                    "individualTotalUsage": ""
+                  },
+                  {
+                    "benefitType": "OOP",
+                    "networkCode": "PR",
+                    "networkSortOrder": "",
+                    "networkName": "Participating Provider",
+                    "individualProviderLimit": "2250.0",
+                    "individualProviderUsage": "620.0",
+                    "startDate": "20260101",
+                    "endDate": "20260707",
+                    "familyProviderLimit": "",
+                    "familyProviderUsage": "",
+                    "individualLimit": "",
+                    "familyLimit": "",
+                    "individualUsage": "",
+                    "familyUsage": "",
+                    "familyTotalLimit": "",
+                    "individualTotalLimit": "",
+                    "familyTotalUsage": "",
+                    "individualTotalUsage": ""
+                  },
+                  {
+                    "benefitType": "OOP",
+                    "networkCode": "PR",
+                    "networkSortOrder": "",
+                    "networkName": "Participating Provider",
+                    "individualProviderLimit": "",
+                    "individualProviderUsage": "",
+                    "startDate": "20260101",
+                    "endDate": "20260707",
+                    "familyProviderLimit": "4500.0",
+                    "familyProviderUsage": "620.0",
+                    "individualLimit": "",
+                    "familyLimit": "",
+                    "individualUsage": "",
+                    "familyUsage": "",
+                    "familyTotalLimit": "",
+                    "individualTotalLimit": "",
+                    "familyTotalUsage": "",
+                    "individualTotalUsage": ""
+                  },
+                  {
+                    "benefitType": "OOP",
+                    "networkCode": "Combined",
+                    "networkSortOrder": "0",
+                    "networkName": "Preferred & Non Preferred Provider",
+                    "individualProviderLimit": "",
+                    "individualProviderUsage": "",
+                    "startDate": "20260101",
+                    "endDate": "20260707",
+                    "familyProviderLimit": "",
+                    "familyProviderUsage": "",
+                    "individualLimit": "10250.0",
+                    "familyLimit": "",
+                    "individualUsage": "620.0",
+                    "familyUsage": "",
+                    "familyTotalLimit": "",
+                    "individualTotalLimit": "",
+                    "familyTotalUsage": "",
+                    "individualTotalUsage": ""
+                  },
+                  {
+                    "benefitType": "OOP",
+                    "networkCode": "Combined",
+                    "networkSortOrder": "0",
+                    "networkName": "Preferred & Non Preferred Provider",
+                    "individualProviderLimit": "",
+                    "individualProviderUsage": "",
+                    "startDate": "20260101",
+                    "endDate": "20260707",
+                    "familyProviderLimit": "",
+                    "familyProviderUsage": "",
+                    "individualLimit": "",
+                    "familyLimit": "20500.0",
+                    "individualUsage": "",
+                    "familyUsage": "620.0",
+                    "familyTotalLimit": "",
+                    "individualTotalLimit": "",
+                    "familyTotalUsage": "",
+                    "individualTotalUsage": ""
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

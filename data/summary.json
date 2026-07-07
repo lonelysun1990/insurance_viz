@@ -1,0 +1,129 @@
+{
+  "generatedAt": "2026-07-07T17:54:30.509Z",
+  "counts": {
+    "medical": 45,
+    "pharmacy": 19,
+    "total": 64
+  },
+  "years": [
+    {
+      "year": "2024",
+      "medical": {
+        "year": "2024",
+        "claimCount": 6,
+        "billed": 1715.16,
+        "planPaid": 1499.15,
+        "yourResponsibility": 85.79,
+        "allowed": 1584.94,
+        "saved": 130.22,
+        "firstService": "20241012",
+        "lastService": "20241228"
+      },
+      "pharmacy": {
+        "year": "2024",
+        "claimCount": 0,
+        "billed": 0,
+        "planPaid": 0,
+        "yourResponsibility": 0,
+        "allowed": 0,
+        "saved": 0,
+        "firstService": null,
+        "lastService": null
+      },
+      "combined": {
+        "claimCount": 6,
+        "billed": 1715.16,
+        "planPaid": 1499.15,
+        "yourResponsibility": 85.79,
+        "saved": 130.22
+      }
+    },
+    {
+      "year": "2025",
+      "medical": {
+        "year": "2025",
+        "claimCount": 19,
+        "billed": 23549.91,
+        "planPaid": 3473.68,
+        "yourResponsibility": 1560,
+        "allowed": 3858.68,
+        "saved": 18516.23,
+        "firstService": "20250108",
+        "lastService": "20250917"
+      },
+      "pharmacy": {
+        "year": "2025",
+        "claimCount": 8,
+        "billed": 1352.81,
+        "planPaid": 1198.22,
+        "yourResponsibility": 154.59,
+        "allowed": 1352.81,
+        "saved": 0,
+        "firstService": "20250121",
+        "lastService": "20250917"
+      },
+      "combined": {
+        "claimCount": 27,
+        "billed": 24902.72,
+        "planPaid": 4671.9,
+        "yourResponsibility": 1714.59,
+        "saved": 18516.23
+      }
+    },
+    {
+      "year": "2026",
+      "medical": {
+        "year": "2026",
+        "claimCount": 20,
+        "billed": 9117,
+        "planPaid": 8317.67,
+        "yourResponsibility": 490,
+        "allowed": 8807.67,
+        "saved": 309.33,
+        "firstService": "20260310",
+        "lastService": "20260610"
+      },
+      "pharmacy": {
+        "year": "2026",
+        "claimCount": 11,
+        "billed": 251.61,
+        "planPaid": 104.33,
+        "yourResponsibility": 147.28,
+        "allowed": 251.61,
+        "saved": 0,
+        "firstService": "20260310",
+        "lastService": "20260704"
+      },
+      "combined": {
+        "claimCount": 31,
+        "billed": 9368.61,
+        "planPaid": 8422,
+        "yourResponsibility": 637.28,
+        "saved": 309.33
+      }
+    }
+  ],
+  "totals": {
+    "medical": {
+      "claimCount": 45,
+      "billed": 34382.07,
+      "planPaid": 13290.5,
+      "yourResponsibility": 2135.79,
+      "saved": 18955.78
+    },
+    "pharmacy": {
+      "claimCount": 19,
+      "billed": 1604.42,
+      "planPaid": 1302.55,
+      "yourResponsibility": 301.87,
+      "saved": 0
+    },
+    "combined": {
+      "claimCount": 64,
+      "billed": 35986.49,
+      "planPaid": 14593.05,
+      "yourResponsibility": 2437.66,
+      "saved": 18955.78
+    }
+  }
+}

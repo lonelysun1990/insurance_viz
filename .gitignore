@@ -1,0 +1,10 @@
+# Login session (contains cookies — never commit)
+data/profile/
+# Exploration / discovery dumps (gitignored)
+data/recon/
+data/discover/
+data/discover-rx/
+data/dashboard-preview.png
+data/experiment-widest.json
+# Node
+node_modules/

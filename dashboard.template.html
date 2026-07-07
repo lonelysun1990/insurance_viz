@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medical Spending Dashboard</title>
+<style>
+  :root {
+    --ink:#12233b; --muted:#5b6b80; --line:#e4e9f0; --bg:#f6f8fb; --card:#fff;
+    --billed:#334e68; --paid:#2e8b7b; --cost:#d98324; --rx:#7b5ea7;
+    --shadow:0 1px 3px rgba(18,35,59,.08),0 1px 2px rgba(18,35,59,.06);
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width:1040px; margin:0 auto; padding:32px 20px 64px; }
+  header h1 { font-size:26px; margin:0 0 4px; letter-spacing:-.01em; }
+  header p { margin:0; color:var(--muted); font-size:13px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin:26px 0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; box-shadow:var(--shadow); }
+  .card .label { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  .card .val { font-size:24px; font-weight:650; margin-top:6px; letter-spacing:-.01em; }
+  .card .sub { font-size:12px; color:var(--muted); margin-top:2px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px 24px; margin:22px 0; box-shadow:var(--shadow); }
+  h2 { font-size:15px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:0 0 16px; }
+  .legend { display:flex; gap:18px; flex-wrap:wrap; margin:0 0 12px; font-size:13px; color:var(--muted); }
+  .legend span { display:inline-flex; align-items:center; gap:6px; }
+  .sw { width:12px; height:12px; border-radius:3px; display:inline-block; }
+  table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
+  th,td { padding:10px 12px; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th:first-child,td:first-child,th:nth-child(2),td:nth-child(2) { text-align:left; }
+  thead th { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.03em; border-bottom:2px solid var(--line); }
+  tr.total td { font-weight:650; background:#f8fafc; }
+  tr.cat td:nth-child(2) { color:var(--muted); font-size:13px; padding-left:20px; }
+  tr.year-first td:first-child { font-weight:650; }
+  tfoot td { font-weight:700; border-top:2px solid var(--line); border-bottom:none; background:#eef3f8; }
+  .pos { color:var(--paid); } .cost { color:var(--cost); } .disc { color:var(--muted); }
+  .note { font-size:12px; color:var(--muted); margin-top:12px; }
+  .foot { text-align:center; color:var(--muted); font-size:12px; margin-top:30px; }
+  .chip { display:inline-block; font-size:11px; padding:1px 7px; border-radius:20px; background:#eef2f7; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Healthcare Spending Dashboard</h1>
+    <p id="subtitle"></p>
+  </header>
+  <div class="cards" id="cards"></div>
+
+  <section>
+    <h2>Billed vs. Blue Shield paid vs. your cost, by year <span class="chip">medical + pharmacy</span></h2>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--billed)"></i>Total billed</span>
+      <span><i class="sw" style="background:var(--paid)"></i>Blue Shield paid</span>
+      <span><i class="sw" style="background:var(--cost)"></i>Your responsibility</span>
+    </div>
+    <div style="overflow-x:auto"><div id="chart"></div></div>
+  </section>
+
+  <section>
+    <h2>Annual comparison — medical vs. pharmacy</h2>
+    <div style="overflow-x:auto">
+      <table id="table">
+        <thead><tr>
+          <th>Year</th><th>Category</th><th>Claims</th><th>Total billed</th>
+          <th>Plan discount</th><th>Blue Shield paid</th><th>Your responsibility</th>
+        </tr></thead>
+        <tbody></tbody>
+        <tfoot></tfoot>
+      </table>
+    </div>
+    <div class="note" id="note"></div>
+  </section>
+
+  <div class="foot" id="foot"></div>
+</div>
+
+<script>
+const DATA = /*__SUMMARY_DATA__*/ null;
+
+const money = (n) => "$" + (n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const money0 = (n) => "$" + Math.round(n||0).toLocaleString("en-US");
+
+function render(d) {
+  const T = d.totals;
+  document.getElementById("subtitle").textContent =
+    `${d.counts.medical} medical + ${d.counts.pharmacy} pharmacy claims across ${d.years.length} years · generated ${new Date(d.generatedAt).toLocaleString()}`;
+
+  const c = T.combined;
+  const cards = [
+    ["Total billed", money0(c.billed), `${c.claimCount} claims`],
+    ["Blue Shield paid", money0(c.planPaid), c.billed ? Math.round(100*c.planPaid/c.billed)+"% of billed" : ""],
+    ["Your responsibility", money0(c.yourResponsibility), c.billed ? Math.round(100*c.yourResponsibility/c.billed)+"% of billed" : ""],
+    ["Medical / Pharmacy", money0(T.medical.billed)+" / "+money0(T.pharmacy.billed), "billed split"],
+  ];
+  document.getElementById("cards").innerHTML = cards.map(([l,v,s]) =>
+    `<div class="card"><div class="label">${l}</div><div class="val">${v}</div><div class="sub">${s}</div></div>`).join("");
+
+  document.getElementById("chart").innerHTML = barChart(d.years.map(y => ({ year:y.year, claimCount:y.combined.claimCount, ...y.combined })));
+
+  // Table: per year → Medical, Pharmacy, Total rows.
+  const tb = document.querySelector("#table tbody");
+  let rows = "";
+  for (const y of d.years) {
+    const parts = [["Medical", y.medical, false], ["Pharmacy", y.pharmacy, false], ["Total", y.combined, true]];
+    let first = true;
+    for (const [cat, m, isTot] of parts) {
+      if (!isTot && m.claimCount === 0) continue;
+      rows += `<tr class="${isTot?'total':'cat'} ${first?'year-first':''}">
+        <td>${first ? y.year : ""}</td><td>${cat}</td><td>${m.claimCount}</td>
+        <td>${money(m.billed)}</td><td class="disc">${money(m.saved)}</td><td class="pos">${money(m.planPaid)}</td>
+        <td class="cost">${money(m.yourResponsibility)}</td></tr>`;
+      first = false;
+    }
+  }
+  tb.innerHTML = rows;
+  document.querySelector("#table tfoot").innerHTML = `<tr>
+    <td>All years</td><td></td><td>${c.claimCount}</td>
+    <td>${money(c.billed)}</td><td class="disc">${money(c.saved)}</td><td class="pos">${money(c.planPaid)}</td>
+    <td class="cost">${money(c.yourResponsibility)}</td></tr>`;
+
+  document.getElementById("note").innerHTML =
+    "Each row balances: <b>Total billed = Plan discount + Blue Shield paid + Your responsibility</b>. " +
+    "“Plan discount” is the negotiated write-off between the provider’s list price and Blue Shield’s contracted rate — nobody pays it. " +
+    "“Your responsibility” = your out-of-pocket (copay + coinsurance + deductible + non-covered for medical; member-paid for pharmacy). " +
+    "Pharmacy “billed” = plan-paid + member-paid (drug cost), so it carries no discount. The earliest year is partial — data begins Oct 2024.";
+  document.getElementById("foot").textContent = "Data stored locally. Refresh: node fetch.mjs → node build.mjs";
+}
+
+function barChart(years) {
+  const W = Math.max(560, years.length*150), H = 300, pad = {t:16,r:12,b:44,l:64};
+  const iw = W-pad.l-pad.r, ih = H-pad.t-pad.b;
+  const max = Math.max(1, ...years.flatMap(y => [y.billed, y.planPaid, y.yourResponsibility]));
+  const niceMax = Math.ceil(max/1000)*1000 || max;
+  const y = v => pad.t + ih - (v/niceMax)*ih;
+  const groupW = iw/years.length, barW = Math.min(34, groupW/4);
+  const cols = [["billed","var(--billed)"],["planPaid","var(--paid)"],["yourResponsibility","var(--cost)"]];
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" font-family="inherit">`;
+  for (let i=0;i<=4;i++){ const v=niceMax*i/4, yy=y(v);
+    svg += `<line x1="${pad.l}" y1="${yy}" x2="${W-pad.r}" y2="${yy}" stroke="#eef2f7"/>`;
+    svg += `<text x="${pad.l-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="#8a97a8">$${Math.round(v).toLocaleString()}</text>`; }
+  years.forEach((yr,gi) => {
+    const gx = pad.l + gi*groupW + groupW/2;
+    cols.forEach((cc,ci) => { const v=yr[cc[0]], bx=gx-(barW*1.5+3)+ci*(barW+3);
+      svg += `<rect x="${bx}" y="${y(v)}" width="${barW}" height="${Math.max(0,pad.t+ih-y(v))}" rx="3" fill="${cc[1]}"><title>${yr.year} ${cc[0]}: $${v.toLocaleString()}</title></rect>`; });
+    svg += `<text x="${gx}" y="${H-24}" text-anchor="middle" font-size="13" font-weight="600" fill="#12233b">${yr.year}</text>`;
+    svg += `<text x="${gx}" y="${H-9}" text-anchor="middle" font-size="11" fill="#8a97a8">${yr.claimCount} claims</text>`;
+  });
+  return svg + "</svg>";
+}
+
+if (DATA) render(DATA);
+else document.getElementById("subtitle").textContent = "No data — run: node fetch.mjs → node build.mjs";
+</script>
+</body>
+</html>
